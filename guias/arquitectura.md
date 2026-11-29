@@ -4,7 +4,7 @@ Objetivo: que cada pieza se pueda entender, probar y cambiar sola.
 
 ## 1. Capas
 
-Un proyecto chico o mediano suele tener estas capas. Cada una solo conoce a la de abajo:
+Un proyecto chico o mediano suele tener estas capas. Distingui el recorrido de la operacion de las dependencias entre modulos:
 
 ```
 entrada (API, CLI, scripts)  →  logica del dominio (src/)  →  datos y artefactos
@@ -19,9 +19,9 @@ entrada (API, CLI, scripts)  →  logica del dominio (src/)  →  datos y artefa
 
 ## 2. Configuracion
 
-- **Una sola fuente** para rutas, columnas, umbrales y nombres (`config.py`). El resto importa de ahi.
+- **Una fuente por decision compartida.** Las reglas viven junto al comportamiento que gobiernan y los contratos definen campos, tipos y restricciones.
 - **Lo que cambia entre entornos va por variable de entorno**, con un valor por defecto que sirva para desarrollo local (`MODEL_PATH`, `LOG_PATH`, URIs). El codigo no tiene rutas absolutas.
-- **Leer la variable cuando se usa**, no al importar el modulo, para que los tests puedan cambiarla.
+- **Cargar y validar la configuracion de entorno al iniciar el proceso o la tarea.** Pasa los valores a las piezas que los necesitan para poder probarlas con otra configuracion.
 
 ## 3. Contratos
 
@@ -43,7 +43,7 @@ Señales de sobreingenieria, a evitar:
 - Un patron (factory, strategy, plugin) para resolver algo que hoy es un `if`.
 - Configuracion para cosas que nunca cambian.
 - Un servicio extra (cola, base de datos, cache) que el problema actual no necesita.
-- Abstraer despues de ver el codigo **una** vez. Se abstrae cuando el mismo codigo aparece **tres** veces.
+- Abstraer despues de ver el codigo **una** vez. Extrae cuando haya una regla compartida, un efecto que convenga aislar o un motivo de cambio independiente.
 
 Cuando hay dos caminos, se elige el que una persona nueva entiende mas rapido, y se anota el por que en el PR o en el README.
 
