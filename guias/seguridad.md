@@ -2,6 +2,8 @@
 
 Objetivo: que nada sensible quede expuesto y que lo que se publica sea lo minimo necesario.
 
+Antes de disenar una operacion, identifica que recurso se protege, quien puede actuar y donde se comprueba el permiso. Valida el permiso en el componente que controla el acceso o ejecuta el efecto.
+
 ## 1. Secretos
 
 - **Nunca en el repositorio ni en la imagen:** tokens, contraseñas, API keys, credenciales de nube.
