@@ -11,6 +11,7 @@ guia-proyectos/
 ├── CLAUDE.md            # una linea: importa AGENTS.md (para Claude Code)
 └── guias/
     ├── legibilidad.md   # estructura, nombres, encabezados, mapa, codigo limpio
+    ├── diseno.md        # problema, alcance y criterios de aceptacion
     ├── arquitectura.md  # capas, configuracion, contratos, dependencias, simplicidad
     ├── seguridad.md     # secretos, datos, contenedores, dependencias
     └── testing.md       # TDD, tipos de test, CI
@@ -18,6 +19,11 @@ guia-proyectos/
 
 `AGENTS.md` es el nombre que leen la mayoria de los agentes (Codex, Cursor, Gemini, etc.).
 Claude Code lee `CLAUDE.md`, que solo importa `AGENTS.md`: asi no hay dos versiones.
+
+## Por donde empezar
+
+- **Proyecto nuevo:** empeza por [diseno](guias/diseno.md) y segui con arquitectura y testing para el primer recorrido completo.
+- **Cambio existente:** lee AGENTS.md, ubica el comportamiento y sus consumidores, y consulta las guias que apliquen.
 
 ## Como usarla en un proyecto nuevo
 
