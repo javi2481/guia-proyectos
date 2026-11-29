@@ -18,6 +18,7 @@ Tres reglas que no se negocian:
 
 | Si vas a... | Lee primero |
 |---|---|
+| Definir una funcionalidad o iniciar un proyecto | [guias/diseno.md](guias/diseno.md) |
 | Crear o mover archivos, nombrar cosas, escribir codigo | [guias/legibilidad.md](guias/legibilidad.md) |
 | Decidir donde va una responsabilidad, agregar una dependencia o un servicio | [guias/arquitectura.md](guias/arquitectura.md) |
 | Tocar credenciales, configuracion, contenedores o dependencias | [guias/seguridad.md](guias/seguridad.md) |
@@ -28,8 +29,10 @@ No hace falta leer todo: solo la guia de la tarea.
 ## Como trabajar
 
 - **Entender antes de tocar.** Leer el codigo involucrado y el README antes de proponer cambios.
+- **Avisar antes de actuar.** Mostra el comando, con secretos ocultos, y explica en una o dos lineas que hace, sobre que recurso actua y para que sirve. Indica si lee, escribe, instala o llama a un servicio. Aplica el mismo criterio a otras herramientas. Podes agrupar lecturas con un objetivo comun.
+- **Dar seguimiento.** Si un resultado cambia el rumbo o deja algo sin verificar, explica que paso y por que antes de seguir. Antes de editar, anuncia el cambio y espera autorizacion si queda fuera del alcance aprobado. Si te piden parar, no inicies otra accion hasta que te indiquen continuar.
 - **Verificar antes de afirmar.** Si se dice que algo funciona, es porque se corrio (tests, comando, request). Si algo no se pudo verificar, se dice.
-- **Cambios chicos y revisables.** Un PR por unidad de trabajo, idealmente menos de 400 lineas cambiadas. Si es mas grande, se parte en PRs encadenados.
+- **Cambios chicos y revisables.** Un PR por unidad de trabajo. Si puede dividirse sin romper el comportamiento, usa PRs encadenados.
 - **Commits convencionales** (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `ci:`, `chore:`), en el idioma del proyecto, sin firmas ni atribuciones de IA.
 - **Confirmar antes de lo irreversible:** borrar, sobrescribir, publicar, hacer push o mergear se hace cuando la persona lo pide.
 - **No inventar.** Si falta un dato (una decision de negocio, una credencial, un criterio), se pregunta. Una pregunta a la vez.

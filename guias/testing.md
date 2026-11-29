@@ -10,7 +10,7 @@ Para toda logica nueva o que se cambia:
 2. **Verde:** escribir el codigo minimo que lo hace pasar.
 3. **Refactor:** limpiar con los tests en verde.
 
-Si el test pasa sin haber escrito el codigo, el test no prueba nada: se corrige el test.
+Si un test de funcionalidad nueva pasa de entrada, verifica si el comportamiento ya existe o si el test no detecta el cambio. Antes de refactorizar, un test que ya pasa puede fijar el comportamiento existente. Elegi el nivel de prueba segun el fallo que quieras detectar.
 
 En un **refactor** (cambiar la forma sin cambiar el comportamiento), los tests existentes son la red: tienen que pasar antes y despues, sin tocarlos.
 
