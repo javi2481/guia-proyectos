@@ -29,7 +29,7 @@ Objetivo: que el proyecto se lea como un libro con indice, no como un rompecabez
 
 ## 3. Cada archivo se explica arriba
 
-Un encabezado de 3 a 8 lineas que conteste:
+En puntos de entrada y modulos con efectos o supuestos importantes, documenta lo que haga falta para responder:
 
 1. **Que hace** (una frase).
 2. **De donde toma los datos** y **a donde deja el resultado**.
@@ -57,7 +57,7 @@ Lo usa una persona a mano (no la API).
 ## 5. Codigo limpio
 
 - **Una funcion, una cosa.** Si para describirla hace falta un "y", probablemente son dos.
-- **Funciones cortas** (idealmente menos de 30 lineas) y con un comentario arriba que diga para que sirven.
+- **Flujo visible.** Deja que el punto de entrada muestre los pasos en orden. Extrae reglas o efectos con un motivo de cambio propio. Documenta unidades, restricciones y supuestos que el nombre o la firma no explican.
 - **Una funcion se entiende sin leer su codigo.** Su docstring dice, en lenguaje simple: que recibe, que devuelve (o que escribe) y que pasa si algo falla. Si el comportamiento no es obvio, un ejemplo de una linea.
 
   ```python
@@ -71,14 +71,14 @@ Lo usa una persona a mano (no la API).
   ```
 - **Comentarios que explican el por que**, no que repiten el codigo: `# buckets finos: una prediccion tarda ~10 ms`, no `# sumo 1`.
 - **Sin codigo muerto**: nada comentado "por las dudas", nada sin usar, ningun `print` de depuracion. Git ya guarda la historia.
-- **Sin numeros magicos:** los umbrales, rutas y columnas viven en un solo lugar (`config.py` o similar).
+- **Sin numeros magicos:** cada valor que expresa una decision tiene un nombre y un lugar identificable.
 - **Una sola fuente de verdad.** Si un dato esta escrito en dos lugares, en algun momento se van a desincronizar. Si no se puede evitar, un test controla que coincidan.
 - **Errores claros:** cuando algo falla, el mensaje dice que falta y como arreglarlo (`No esta el modelo. Corre primero: dvc pull`).
 - **Formato consistente:** el que ya use el proyecto. No mezclar estilos en un mismo archivo.
 
 ## Checklist antes de cerrar un cambio
 
-- [ ] Cada archivo nuevo esta en la carpeta que corresponde y tiene encabezado.
+- [ ] Cada archivo nuevo esta en la carpeta que corresponde y documenta sus supuestos o efectos relevantes.
 - [ ] Los nombres dicen que hacen y no se parecen a otros que hacen otra cosa.
 - [ ] El README (Estructura / Como funciona / comandos) refleja el cambio.
 - [ ] No quedo codigo muerto, comentado ni prints de prueba.
