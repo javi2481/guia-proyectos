@@ -58,6 +58,17 @@ Lo usa una persona a mano (no la API).
 
 - **Una funcion, una cosa.** Si para describirla hace falta un "y", probablemente son dos.
 - **Funciones cortas** (idealmente menos de 30 lineas) y con un comentario arriba que diga para que sirven.
+- **Una funcion se entiende sin leer su codigo.** Su docstring dice, en lenguaje simple: que recibe, que devuelve (o que escribe) y que pasa si algo falla. Si el comportamiento no es obvio, un ejemplo de una linea.
+
+  ```python
+  # Esta funcion sirve para elegir el umbral de decision del modelo
+  def elegir_umbral(y_true, y_score, recall_minimo=0.75):
+      """Recibe las clases reales y las probabilidades de churn.
+      Devuelve el umbral con mayor precision que detecta al menos recall_minimo de los que se van.
+      Si no hay positivos o ningun umbral llega al recall, lanza ValueError.
+      Ejemplo: elegir_umbral(y, p) -> 0.27
+      """
+  ```
 - **Comentarios que explican el por que**, no que repiten el codigo: `# buckets finos: una prediccion tarda ~10 ms`, no `# sumo 1`.
 - **Sin codigo muerto**: nada comentado "por las dudas", nada sin usar, ningun `print` de depuracion. Git ya guarda la historia.
 - **Sin numeros magicos:** los umbrales, rutas y columnas viven en un solo lugar (`config.py` o similar).
