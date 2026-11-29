@@ -1,53 +1,56 @@
-# Arquitectura y diseño: separar responsabilidades sin sobreingenieria
+# Arquitectura y diseño: separar responsabilidades sin sobreingeniería
 
 Objetivo: que cada pieza se pueda entender, probar y cambiar sola.
 
 ## 1. Capas
 
-Un proyecto chico o mediano suele tener estas capas. Distingui el recorrido de la operacion de las dependencias entre modulos:
+Un proyecto chico o mediano suele tener estas capas. Distinguí el recorrido de una operación de las dependencias entre módulos:
 
 ```
-entrada (API, CLI, scripts)  →  logica del dominio (src/)  →  datos y artefactos
-            ↓
-   observabilidad (logs, metricas) va APARTE, enganchada desde afuera
+entrada (API, CLI, UI, tareas)  →  dominio (reglas del negocio)  →  adaptadores (base de datos, archivos, servicios externos)
+
+lo transversal (logs, métricas, autenticación) va APARTE, enganchado desde afuera
 ```
 
-- **La logica del dominio no sabe de HTTP.** `src/` no importa FastAPI. La API traduce el request, llama a `src/` y traduce la respuesta.
-- **La entrada no tiene logica de negocio.** Un endpoint valida, delega y responde. Si un endpoint tiene un `if` de negocio, ese `if` va en `src/`.
-- **Lo transversal va aparte.** Logs, metricas, autenticacion: en su propio modulo (`observability.py`, `middleware.py`), enganchados con una linea. El codigo del dominio no se "ensucia".
-- **Las herramientas manuales** (`scripts/`) usan la logica de `src/`, no la duplican.
+- **El dominio no sabe de la entrada.** El código de reglas no importa el framework web, la librería de CLI ni el ORM. La entrada traduce el pedido, llama al dominio y traduce la respuesta.
+- **La entrada no tiene lógica de negocio.** Un endpoint o un comando valida, delega y responde. Si tiene un `if` de negocio, ese `if` va en el dominio.
+- **Los efectos quedan en el borde.** Leer o escribir en la base, en disco o en la red pasa en los adaptadores. El dominio recibe datos y devuelve decisiones; así se prueba sin infraestructura.
+- **Lo transversal va aparte.** Logs, métricas y autenticación viven en su propio módulo (un middleware, un decorador, un interceptor), enganchados con una línea. El código del dominio no se "ensucia".
+- **Las herramientas manuales** (`scripts/`) usan la lógica del dominio, no la duplican.
 
-## 2. Configuracion
+## 2. Configuración
 
-- **Una fuente por decision compartida.** Las reglas viven junto al comportamiento que gobiernan y los contratos definen campos, tipos y restricciones.
-- **Lo que cambia entre entornos va por variable de entorno**, con un valor por defecto que sirva para desarrollo local (`MODEL_PATH`, `LOG_PATH`, URIs). El codigo no tiene rutas absolutas.
-- **Cargar y validar la configuracion de entorno al iniciar el proceso o la tarea.** Pasa los valores a las piezas que los necesitan para poder probarlas con otra configuracion.
+- **Una fuente por decisión compartida.** Las reglas viven junto al comportamiento que gobiernan, y los contratos definen campos, tipos y restricciones.
+- **Lo que cambia entre entornos va por variable de entorno**, con un valor por defecto que sirva para desarrollo local (`DATABASE_URL`, `LOG_LEVEL`, `PUERTO`). El código no tiene rutas absolutas ni URLs de producción escritas a mano.
+- **Cargar y validar la configuración al iniciar el proceso.** Pasá los valores a las piezas que los necesitan (en vez de que cada una lea el entorno), así se pueden probar con otra configuración.
 
 ## 3. Contratos
 
-- **Las fronteras tienen contrato explicito:** entrada y salida de la API (Pydantic o similar), columnas de un CSV, formato de un archivo de metadata.
-- **Fallar temprano y claro:** si falta algo necesario al arrancar (un modelo, una config), el servicio no arranca. Mejor no arrancar que responder mal.
+- **Las fronteras tienen contrato explícito:** la entrada y salida de una API, el formato de un archivo, las columnas de un CSV, el mensaje de una cola. Un esquema validado (por ejemplo Pydantic, Zod, JSON Schema, OpenAPI) o tipos que el compilador controle.
+- **Fallar temprano y claro:** si falta algo necesario al arrancar (una configuración, una conexión, un archivo), el servicio no arranca. Mejor no arrancar que responder mal.
+- **Cambiar un contrato es cambiar a sus consumidores.** Antes de tocarlo, ubicá quién lo usa y decidí si el cambio es compatible o necesita una versión nueva.
 
 ## 4. Dependencias
 
-- **Cada dependencia nueva se justifica.** Antes de agregarla: ¿lo resuelve la libreria estandar o algo que ya esta?
-- **Versiones fijas** en `requirements.txt` (o equivalente). Nada de `latest`.
-- **Si dos herramientas chocan** (por ejemplo, versiones incompatibles de numpy), van en entornos separados con su propio archivo de dependencias, no se fuerza una sola.
-- **Lo que no necesita produccion no va en la imagen** (notebooks, herramientas de analisis, tests).
+- **Cada dependencia nueva se justifica.** Antes de agregarla: ¿lo resuelve la librería estándar o algo que ya está?
+- **Versiones fijas con lockfile** (`package-lock.json`, `uv.lock`, `poetry.lock`, `Cargo.lock`, `go.sum` o el del ecosistema). Fijar solo las dependencias directas no alcanza: las transitivas también cambian. Nada de `latest`.
+- **Si dos herramientas chocan** (versiones incompatibles de una misma librería), van en entornos separados, cada uno con su archivo de dependencias. No se fuerza una sola.
+- **Lo que no necesita producción no va en producción:** dependencias de desarrollo y de test separadas de las de ejecución.
 
-## 5. Simplicidad (la regla mas importante)
+## 5. Simplicidad (la regla más importante)
 
-Señales de sobreingenieria, a evitar:
+Señales de sobreingeniería, a evitar:
 
-- Una clase o interfaz con una sola implementacion "por si mañana hay otra".
-- Un patron (factory, strategy, plugin) para resolver algo que hoy es un `if`.
-- Configuracion para cosas que nunca cambian.
-- Un servicio extra (cola, base de datos, cache) que el problema actual no necesita.
-- Abstraer despues de ver el codigo **una** vez. Extrae cuando haya una regla compartida, un efecto que convenga aislar o un motivo de cambio independiente.
+- Una clase o interfaz con una sola implementación "por si mañana hay otra".
+- Un patrón (factory, strategy, plugin) para resolver algo que hoy es un `if`.
+- Configuración para cosas que nunca cambian.
+- Un servicio extra (cola, base de datos, caché, microservicio) que el problema actual no necesita.
+- Abstraer después de ver el código **una** vez. Extraé cuando haya una regla compartida, un efecto que convenga aislar o un motivo de cambio independiente.
 
-Cuando hay dos caminos, se elige el que una persona nueva entiende mas rapido, y se anota el por que en el PR o en el README.
+Cuando hay dos caminos, se elige el que una persona nueva entiende más rápido, y se anota el por qué en el PR o en el README.
 
 ## 6. Decisiones
 
-- Las decisiones que no son obvias (por que un entorno aparte, por que este umbral, por que no esta libreria) **se escriben** en el README, en el encabezado del archivo o en el PR. Una o dos lineas alcanzan.
-- Si una decision cambia algo que ya estaba entregado o documentado, se actualiza esa documentacion en el mismo cambio.
+- Las decisiones que no son obvias (por qué un entorno aparte, por qué este límite, por qué no esta librería) **se escriben** en el README, en el encabezado del archivo o en el PR. Una o dos líneas alcanzan.
+- Si una decisión es grande o difícil de revertir, merece un registro corto propio (`docs/decisiones/`): contexto, opciones, elección y por qué.
+- Si una decisión cambia algo que ya estaba entregado o documentado, esa documentación se actualiza en el mismo cambio.
