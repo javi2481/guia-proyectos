@@ -14,6 +14,13 @@ Si un test de funcionalidad nueva pasa de entrada, verifica si el comportamiento
 
 En un **refactor** (cambiar la forma sin cambiar el comportamiento), los tests existentes son la red: tienen que pasar antes y despues, sin tocarlos.
 
+### TDD con agentes de IA
+
+- **Una persona escribe o revisa los tests antes de la implementacion.** Si el agente escribe el test y el codigo, que pasen solo prueba que el agente coincide consigo mismo.
+- **Confirmar el rojo de verdad:** correr el test y verlo fallar antes de implementar. Los agentes tienden a saltear este paso o a escribir los tests despues del codigo.
+- **Ciclos chicos:** un comportamiento por vuelta. Menos contexto para el agente y menos dano si se equivoca.
+- **No tocar un test para que pase.** Si el agente cambia una asercion, se revisa como un cambio de comportamiento, no como un arreglo.
+
 ## 2. Que tipo de test para que
 
 | Tipo | Prueba | Ejemplo |
@@ -26,6 +33,7 @@ En un **refactor** (cambiar la forma sin cambiar el comportamiento), los tests e
 
 - La mayoria son unitarios y de contrato: rapidos y deterministas.
 - Los chequeos de calidad (metricas de un modelo) se usan con cuidado: umbral justificado, datos fijos, semilla fija. No reemplazan a los tests funcionales.
+- En sistemas con LLM, RAG o agentes, el chequeo de calidad es la evaluacion contra el golden set: ver [evaluacion-ia](evaluacion-ia.md). Las funciones que calculan las metricas llevan sus propios tests unitarios.
 
 ## 3. Buenas practicas
 
@@ -41,6 +49,7 @@ En un **refactor** (cambiar la forma sin cambiar el comportamiento), los tests e
 - Los tests corren en cada PR y en cada push a la rama principal.
 - **Si un test falla, no se publica nada** (los tests son la barrera antes del build o del release).
 - Lo que el CI necesita (datos, modelo) se obtiene igual que en local, sin pasos manuales escondidos.
+- Lo que llama a APIs pagas (una evaluacion con LLM) se separa de la suite rapida: corre en la rama principal, a mano o con un presupuesto acordado.
 
 ## Checklist antes de cerrar un cambio
 

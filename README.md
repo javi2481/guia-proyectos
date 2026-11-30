@@ -11,18 +11,27 @@ guia-proyectos/
 ├── CLAUDE.md            # una linea: importa AGENTS.md (para Claude Code)
 ├── guias/               # convenciones para proyectos (se copian a cada proyecto)
 │   ├── legibilidad.md   # estructura, nombres, encabezados, mapa, codigo limpio
-│   ├── diseno.md        # problema, alcance y criterios de aceptacion
-│   ├── arquitectura.md  # capas, configuracion, contratos, dependencias, simplicidad
-│   ├── seguridad.md     # secretos, datos, contenedores, dependencias
-│   └── testing.md       # TDD, tipos de test, CI
-├── guia-rag/            # guia de estudio de RAG (curso AI Engineering)
-│   └── modulo-4-pinecone-rag-hibrido.md   # Pinecone, busqueda hibrida, re-ranking y metricas
-└── guia-ml/             # guia de estudio de machine learning
-    └── aprendizaje-automatico-2.md        # redes neuronales, PLN, vision, multimodal, sesgo (ISTEA)
+│   ├── diseno.md        # problema, alcance, criterios de aceptacion, specs con agentes (SDD)
+│   ├── arquitectura.md  # capas, configuracion, contratos, ADRs, sistemas con LLM
+│   ├── seguridad.md     # secretos, datos, contenedores, riesgos de LLM (OWASP)
+│   ├── testing.md       # TDD (tambien con agentes), tipos de test, CI
+│   └── evaluacion-ia.md # golden set, experimentos, metricas y evaluacion en CI (EDD)
+├── plantillas/          # documentos para completar en cada proyecto
+│   ├── adr.md                 # registro de una decision de arquitectura
+│   ├── resumen-ejecutivo.md   # una pagina para quien decide
+│   ├── matriz-decisiones.md   # RAG vs fine-tuning, base vectorial, modelo, agente vs flujo
+│   └── estimacion-costos.md   # formulas y palancas de costo de un sistema con LLM
+├── guia-rag/            # guia de estudio de RAG (curso AI Engineering), un archivo por tema
+└── guia-ml/             # guia de estudio de machine learning (Aprendizaje Automatico II, ISTEA)
 ```
 
-`guias/` son convenciones de trabajo. `guia-rag/` y `guia-ml/` son guias de estudio: no se copian a los
-proyectos.
+Tres tipos de contenido, con usos distintos:
+
+| Carpeta | Que es | Se copia a los proyectos |
+|---|---|---|
+| `guias/` | Reglas de trabajo que leen personas y agentes | Si |
+| `plantillas/` | Documentos para completar (ADR, resumen ejecutivo, costos) | Se copia la plantilla que se use |
+| `guia-rag/`, `guia-ml/` | Material de estudio | No |
 
 `AGENTS.md` es el nombre que leen la mayoria de los agentes (Codex, Cursor, Gemini, etc.).
 Claude Code lee `CLAUDE.md`, que solo importa `AGENTS.md`: asi no hay dos versiones.

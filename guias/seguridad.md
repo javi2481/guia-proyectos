@@ -38,9 +38,24 @@ Antes de disenar una operacion, identifica que recurso se protege, quien puede a
 - **Errores sin detalles internos** hacia el cliente (sin trazas ni rutas del servidor). El detalle va al log.
 - **Un `/health`** que diga si el servicio esta realmente listo (por ejemplo, 503 si falta el modelo), no solo si el proceso esta vivo.
 
+## 6. Sistemas con LLM, RAG o agentes
+
+Referencia: OWASP Top 10 para aplicaciones LLM (edicion 2026). Los cinco primeros riesgos: inyeccion de prompt,
+exposicion de informacion sensible, agencia excesiva, cadena de suministro y envenenamiento de datos o modelos.
+
+- **Todo texto externo es no confiable:** lo que escribe el usuario, los documentos recuperados por RAG, las paginas web y las respuestas de herramientas. Pueden traer instrucciones escondidas (inyeccion de prompt indirecta).
+- **Minimo privilegio para las herramientas:** cada herramienta hace una cosa, con permisos acotados. Nada de SQL o comandos generados por el modelo sin validar.
+- **Aprobacion humana** antes de acciones con efectos: enviar, pagar, borrar, publicar.
+- **La salida del modelo no se ejecuta ni se renderiza sin validar** (HTML, SQL, codigo, URLs).
+- **Sin secretos en los prompts:** el system prompt puede filtrarse. Las credenciales van en el codigo que llama a la herramienta, no en el texto.
+- **Separacion por cliente en los datos:** en una base vectorial, namespace o filtro obligatorio por cliente en cada consulta.
+- **Limites de consumo:** tope de tokens, de pedidos y de costo por usuario.
+- **Modelos y datasets de origen conocido,** con version fija, igual que las dependencias.
+
 ## Checklist antes de publicar o hacer push
 
 - [ ] Ningun secreto en el diff, el historial ni la imagen.
 - [ ] `.gitignore` y `.dockerignore` cubren credenciales, datos y entornos.
 - [ ] Logs sin datos personales innecesarios.
 - [ ] Imagen sin root y sin herramientas de desarrollo.
+- [ ] Si hay LLM: las herramientas tienen permisos minimos, las acciones con efectos piden aprobacion y hay tope de consumo.
