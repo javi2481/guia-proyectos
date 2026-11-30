@@ -23,6 +23,7 @@ Tres reglas que no se negocian:
 | Decidir donde va una responsabilidad, agregar una dependencia o un servicio | [guias/arquitectura.md](guias/arquitectura.md) |
 | Tocar credenciales, configuracion, contenedores o dependencias | [guias/seguridad.md](guias/seguridad.md) |
 | Escribir o cambiar logica (siempre con tests) | [guias/testing.md](guias/testing.md) |
+| Construir o cambiar algo con LLM, RAG o agentes (prompts, chunking, modelos) | [guias/evaluacion-ia.md](guias/evaluacion-ia.md) |
 
 No hace falta leer todo: solo la guia de la tarea.
 

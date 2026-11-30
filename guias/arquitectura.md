@@ -51,3 +51,15 @@ Cuando hay dos caminos, se elige el que una persona nueva entiende mas rapido, y
 
 - Las decisiones que no son obvias (por que un entorno aparte, por que este umbral, por que no esta libreria) **se escriben** en el README, en el encabezado del archivo o en el PR. Una o dos lineas alcanzan.
 - Si una decision cambia algo que ya estaba entregado o documentado, se actualiza esa documentacion en el mismo cambio.
+- **Decisiones grandes** (elegir una base de datos, un proveedor de modelos, una topologia de agentes): un ADR corto en `docs/adr/NNNN-titulo.md` con contexto, decision, alternativas descartadas y consecuencias. Plantilla en `plantillas/adr.md` de la guia. Se escribe cuando alguien que quiera cambiar la decision despues va a necesitar saber por que se tomo.
+
+## 7. Sistemas con LLM, RAG o agentes
+
+- **El flujo de control es nuestro.** El bucle del agente, los pasos y las condiciones de parada se ven en el codigo; un framework se usa si simplifica, no para esconder la logica.
+- **Agentes chicos y enfocados**, con herramientas acotadas. Si un agente hace de todo, se parte.
+- **Siempre un tope:** maximo de pasos, de reintentos y de tokens por pedido. Sin tope, un bucle cuesta plata.
+- **Modelo, indice y parametros por variable de entorno** (`MODEL_NAME`, `INDEX_NAME`, `TOP_K`), nunca escritos en el codigo.
+- **Las salidas del modelo se validan** con un contrato (Pydantic) antes de usarlas, igual que cualquier entrada externa.
+- **Ingesta idempotente:** ids deterministas, y borrar por documento antes de volver a subir para no dejar fragmentos viejos.
+- **Cambios de indice sin caida:** se construye un indice o namespace nuevo y se cambia el puntero (alias o variable) cuando la evaluacion da bien. El anterior se conserva hasta confirmar.
+- **Observabilidad desde el dia uno:** cada pedido deja una traza con los pasos, la latencia y el costo (ver [evaluacion-ia](evaluacion-ia.md)).
