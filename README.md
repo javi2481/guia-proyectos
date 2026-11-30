@@ -9,13 +9,20 @@ arquitectura, seguridad y testing. Sirve para personas y para cualquier agente d
 guia-proyectos/
 ├── AGENTS.md            # el archivo principal: principios y que leer segun la tarea
 ├── CLAUDE.md            # una linea: importa AGENTS.md (para Claude Code)
-└── guias/
-    ├── legibilidad.md   # estructura, nombres, encabezados, mapa, codigo limpio
-    ├── diseno.md        # problema, alcance y criterios de aceptacion
-    ├── arquitectura.md  # capas, configuracion, contratos, dependencias, simplicidad
-    ├── seguridad.md     # secretos, datos, contenedores, dependencias
-    └── testing.md       # TDD, tipos de test, CI
+├── guias/               # convenciones para proyectos (se copian a cada proyecto)
+│   ├── legibilidad.md   # estructura, nombres, encabezados, mapa, codigo limpio
+│   ├── diseno.md        # problema, alcance y criterios de aceptacion
+│   ├── arquitectura.md  # capas, configuracion, contratos, dependencias, simplicidad
+│   ├── seguridad.md     # secretos, datos, contenedores, dependencias
+│   └── testing.md       # TDD, tipos de test, CI
+├── guia-rag/            # guia de estudio de RAG (curso AI Engineering)
+│   └── modulo-4-pinecone-rag-hibrido.md   # Pinecone, busqueda hibrida, re-ranking y metricas
+└── guia-ml/             # guia de estudio de machine learning
+    └── aprendizaje-automatico-2.md        # redes neuronales, PLN, vision, multimodal, sesgo (ISTEA)
 ```
+
+`guias/` son convenciones de trabajo. `guia-rag/` y `guia-ml/` son guias de estudio: no se copian a los
+proyectos.
 
 `AGENTS.md` es el nombre que leen la mayoria de los agentes (Codex, Cursor, Gemini, etc.).
 Claude Code lee `CLAUDE.md`, que solo importa `AGENTS.md`: asi no hay dos versiones.
