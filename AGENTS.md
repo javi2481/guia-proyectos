@@ -14,6 +14,12 @@ Tres reglas que no se negocian:
 2. **Cada cosa en su lugar, con un nombre que diga que hace.** Si algo nuevo no encaja claro en una carpeta, esta mal pensado.
 3. **El cambio incluye su documentacion y sus tests.** En el mismo PR, no despues.
 
+## Skills del piloto
+
+- [Diseñar un cambio](.agents/skills/disenar-cambio/SKILL.md)
+- [Implementar con TDD](.agents/skills/implementar-con-tdd/SKILL.md)
+- [Verificar documentación oficial](.agents/skills/verificar-documentacion/SKILL.md)
+
 ## Que leer segun lo que vas a hacer
 
 | Si vas a... | Lee primero |
@@ -30,7 +36,7 @@ No hace falta leer todo: solo la guia de la tarea.
 ## Como trabajar
 
 - **Entender antes de tocar.** Leer el codigo involucrado y el README antes de proponer cambios.
-- **Avisar antes de actuar.** Mostra el comando, con secretos ocultos, y explica en una o dos lineas que hace, sobre que recurso actua y para que sirve. Indica si lee, escribe, instala o llama a un servicio. Aplica el mismo criterio a otras herramientas. Podes agrupar lecturas con un objetivo comun.
+- **Auditar cada comando Bash.** Antes de ejecutarlo, mostrá el comando con secretos ocultos y explicá en una o dos líneas qué hará, sobre qué recurso y por qué hace falta. Si agrupás comandos, explicá cada uno antes del grupo. Repetí el aviso antes de reintentar. Si el usuario pide revisar un paso, esperá su aprobación. Si pide una pausa, interrumpí lo que esté corriendo cuando sea posible, informá qué se ejecutó y esperá para retomar.
 - **Dar seguimiento.** Si un resultado cambia el rumbo o deja algo sin verificar, explica que paso y por que antes de seguir. Antes de editar, anuncia el cambio y espera autorizacion si queda fuera del alcance aprobado. Si te piden parar, no inicies otra accion hasta que te indiquen continuar.
 - **Verificar antes de afirmar.** Si se dice que algo funciona, es porque se corrio (tests, comando, request). Si algo no se pudo verificar, se dice.
 - **Cambios chicos y revisables.** Un PR por unidad de trabajo. Si puede dividirse sin romper el comportamiento, usa PRs encadenados.
