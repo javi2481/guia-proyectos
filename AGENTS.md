@@ -34,7 +34,7 @@ No hace falta leer todo: solo la guia de la tarea.
 - **Dar seguimiento.** Si un resultado cambia el rumbo o deja algo sin verificar, explica que paso y por que antes de seguir. Antes de editar, anuncia el cambio y espera autorizacion si queda fuera del alcance aprobado. Si te piden parar, no inicies otra accion hasta que te indiquen continuar.
 - **Verificar antes de afirmar.** Si se dice que algo funciona, es porque se corrio (tests, comando, request). Si algo no se pudo verificar, se dice.
 - **Cambios chicos y revisables.** Un PR por unidad de trabajo. Si puede dividirse sin romper el comportamiento, usa PRs encadenados.
-- **Commits convencionales** (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `ci:`, `chore:`), en el idioma del proyecto, sin firmas ni atribuciones de IA.
+- **Commits** con mensajes descriptivos, sin prefijo de tipo (`feat:`, `fix:`, etc.), en el idioma del proyecto, sin firmas ni atribuciones de IA.
 - **Confirmar antes de lo irreversible:** borrar, sobrescribir, publicar, hacer push o mergear se hace cuando la persona lo pide.
 - **No inventar.** Si falta un dato (una decision de negocio, una credencial, un criterio), se pregunta. Una pregunta a la vez.
 
